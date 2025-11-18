@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-…(integrity hash)…" crossorigin="anonymous" referrerpolicy="no-referrer"   />
+  <link rel="stylesheet" href="./bootstrap.css">
+  <title>Property details</title>
+  <style>
+    .Header {
+      position: sticky;
+      top: 0px;
+      z-index: 999999;
+      background-color: white;
+    }
+
+    .topbar {
+      align-content: center;
+      justify-items: center;
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+
+    .social-icon {
+      border: 0px solid;
+      background-color: gray;
+      border-radius: 50%;
+      text-align: center;
+      align-content: center;
+      color: white;
+      height: 35px;
+      width: 35px;
+      margin-top: 10px;
+    }
+
+    .social-icon:hover {
+      background-color: orangered;
+    }
+
+    #navbarNav {
+      margin-right: 20px;
+      margin-left: 15px;
+    }
+
+    .navbar-brand {
+      margin-left: 40px;
+    }
+
+    .nav-item {
+      margin-left: 30px;
+      margin-right: 30px;
+    }
+
+    .schedule {
+      background-color: black;
+      color: orangered;
+      width: 180px;
+      height: 40px;
+      border-bottom-left-radius: 100px;
+      border-bottom-right-radius: 100px;
+      border-top-right-radius: 100px;
+      border-top-left-radius: 100px;
+      padding-bottom: 20px;
+      padding-right: 20px;
+      padding-bottom: 20px;
+      align-content: center;
+      text-align: center;
+      margin-right: 10px;
+    }
+
+    #calender {
+      border: 1px solid orangered;
+      border-radius: 50%;
+      height: 40px;
+      width: 40px;
+      align-content: center;
+      text-align: center;
+      background-color: orangered;
+      margin-left: 0px;
+      position: relative;
+      top: -2px;
+      left: -16px;
+    }
+
+    .nav-link:hover {
+      color: orangered;
+    }
+
+    #featbox {
+      border: 0px solid;
+      height: 490px;
+      width: 330px;
+      border-radius: 15px;
+      box-shadow: 3px 3px 20px 5px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      align-content: center;
+      column-gap: 50px;
+      /* justify-content: space-around; */
+      justify-items: left;
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: column
+    }
+
+    .featured {
+      margin-left: 20px;
+      text-align: left;
+      margin-top: 40px;
+      gap: 12px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      margin-left: 20px;
+      margin-right: 60px;
+
+    }
+
+    #feature-icon {
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    #feature-icon1 {
+      margin-top: 40px;
+      margin-bottom: 10px;
+    }
+
+    .pro-info {
+      width: 700px;
+      background-color: whitesmoke;
+    }
+    #btn button{
+      background-color: orangered;
+      border: 0px solid orangered;
+    }
+
+
+    /* moblie */
+    @media(max-width:426px) {
+      .home-text {
+        margin-left: 150px;
+      }
+
+      .properties {
+        margin-top: 30px;
+        margin-left: 20px;
+      }
+
+      #featbox {
+        margin-top: 40px;
+      }
+
+      #pro-img {
+        width: 380px;
+        height: 220px;
+      }
+
+      .pro-info {
+        width: 400px;
+        background-color: whitesmoke;
+        margin-top: 50px;
+        margin-left: 10px;
+        padding: 20px 20px;
+        border-radius: 15px;
+      }
+
+      .accordion {
+        width: 400px;
+        margin-left: 10px;
+        margin-top: 30px;
+      }
+
+      .best-deal {
+        align-content: center;
+        margin-left: 30px;
+      }
+
+      .best-deal button {
+        margin-top: 10px;
+        border-radius: 5px;
+        width: 120px;
+        height: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      .best-deal button:hover {
+        background-color: orangered;
+        color: white;
+        border-color: orangered;
+      }
+
+      .deal-container {
+        width: 260px;
+        height: 340px;
+        border: 1px solid rgb(186, 184, 184);
+        align-content: center;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgb(186, 184, 184);
+        margin-top: 30px;
+        margin-left: 25px;
+      }
+
+      .deal-section {
+        gap: 45px;
+        margin-top: 30px;
+        padding-bottom: 30px;
+      }
+
+      .bestdeal-container {
+        background-color: whitesmoke;
+        margin-top: 30px;
+        margin-bottom: 30px;
+      }
+
+      #deal {
+        margin-top: 40px;
+      }
+
+      .deal-about {
+        margin-top: 40px;
+      }
+
+      #image-deal {
+        width: 400px;
+        margin-top: 50px;
+      }
+    }
+
+    /* tablet */
+    @media (min-width:427px) and (max-width:768px) {
+      .home-text {
+        margin-left: 300px;
+      }
+
+      .properties {
+        margin-top: 50px;
+        margin-left: 30px;
+      }
+
+      #featbox {
+        margin-top: 40px;
+      }
+
+      #pro-img {
+        width: 700px;
+        height: 400px;
+      }
+
+      .pro-info {
+        width: 600px;
+        background-color: whitesmoke;
+        margin-top: 50px;
+        margin-left: 50px;
+        padding: 20px 20px;
+        border-radius: 15px;
+      }
+
+      .accordion {
+        width: 650px;
+        margin-left: 50px;
+        margin-top: 50px;
+      }
+
+      .best-deal {
+        display: flex;
+        align-content: center;
+        margin-left: 30px;
+        gap: 25px;
+      }
+
+      #btn {
+        margin-left: 80px;
+      }
+
+      .best-deal button {
+        margin-top: 60px;
+        border-radius: 5px;
+        gap: 30px;
+        width: 120px;
+        height: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      .best-deal button:hover {
+        background-color: orangered;
+        color: white;
+        border-color: orangered;
+      }
+
+      .deal-container {
+        width: 260px;
+        height: 340px;
+        border: 1px solid rgb(186, 184, 184);
+        align-content: center;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgb(186, 184, 184);
+        margin-top: 30px;
+        margin-left: 25px;
+      }
+
+      .deal {
+        margin-top: 45px;
+      }
+
+      .deal-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 50px;
+        padding-bottom: 50px;
+      }
+
+      .bestdeal-container {
+        background-color: whitesmoke;
+        margin-top: 40px;
+        margin-bottom: 40px;
+      }
+
+      #image-deal {
+        width: 350px;
+        margin-top: 50px;
+      }
+    }
+
+    /* small laptop  */
+    @media (min-width:769px) and (max-width:1024px) {
+      .home-text {
+        margin-left: 430px;
+      }
+
+      .properties {
+        margin-top: 50px;
+        margin-left: 80px;
+      }
+
+      #featbox {
+        margin-top: 40px;
+      }
+
+      .pro-info {
+        width: 900px;
+        background-color: whitesmoke;
+        margin-top: 50px;
+        margin-left: 50px;
+        padding: 20px 20px;
+        border-radius: 15px;
+      }
+
+      .accordion {
+        width: 900px;
+        margin-left: 50px;
+        margin-top: 50px;
+      }
+
+      .best-deal {
+        display: flex;
+        align-content: center;
+        margin-left: 30px;
+        gap: 25px;
+      }
+
+      #btn {
+        margin-left: 100px;
+      }
+
+      .best-deal button {
+        margin-top: 60px;
+        border-radius: 5px;
+        gap: 30px;
+        width: 120px;
+        height: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      .best-deal button:hover {
+        background-color: orangered;
+        color: white;
+        border-color: orangered;
+      }
+
+      .deal-container {
+        width: 260px;
+        height: 340px;
+        border: 1px solid rgb(186, 184, 184);
+        align-content: center;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgb(186, 184, 184);
+        margin-top: 30px;
+      }
+
+      .deal {
+        margin-top: 45px;
+      }
+
+      .deal-section {
+        display: flex;
+        gap: 15px;
+        margin-top: 50px;
+        justify-content: center;
+        padding-bottom: 70px;
+      }
+
+      .bestdeal-container {
+        background-color: whitesmoke;
+        margin-top: 40px;
+        margin-bottom: 40px;
+      }
+
+      #image-deal {
+        width: 400px;
+        margin-top: 30px;
+
+      }
+    }
+
+    /* laptop */
+    @media (min-width:1025px) and (max-width:1440px) {
+      .home-text {
+        margin-left: 630px;
+      }
+
+      .properties {
+        display: flex;
+        justify-content: center;
+        justify-content: space-between;
+        margin-left: 40px;
+        margin-top: 60px;
+      }
+
+      .pro-info {
+        width: 900px;
+        background-color: whitesmoke;
+        margin-top: 50px;
+        margin-left: 50px;
+        padding: 20px 20px;
+        border-radius: 15px;
+      }
+
+      .accordion {
+        width: 900px;
+        margin-left: 50px;
+        margin-top: 50px;
+      }
+
+      .best-deal {
+        display: flex;
+        align-content: center;
+        margin-left: 130px;
+        gap: 25px;
+      }
+
+      #btn {
+        margin-left: 400px;
+      }
+
+      .best-deal button {
+        margin-top: 60px;
+        border-radius: 5px;
+        gap: 30px;
+        width: 120px;
+        height: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      .best-deal button:hover {
+        background-color: orangered;
+        color: white;
+        border-color: orangered;
+      }
+
+      .deal-container {
+        width: 260px;
+        height: 340px;
+        border: 1px solid rgb(186, 184, 184);
+        align-content: center;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgb(186, 184, 184);
+        margin-top: 30px;
+      }
+
+      .deal {
+        margin-top: 45px;
+      }
+
+      .deal-section {
+        display: flex;
+        gap: 50px;
+        margin-top: 50px;
+        justify-content: center;
+        padding-bottom: 50px;
+      }
+
+      .bestdeal-container {
+        background-color: whitesmoke;
+        margin-top: 60px;
+        margin-bottom: 40px;
+      }
+    }
+
+    /* large laptop */
+    @media(min-width:1441px) and (max-width:2560px) {
+      .home-text {
+        margin-left: 1200px;
+      }
+
+      .properties {
+        display: flex;
+        justify-content: center;
+        justify-content: space-evenly;
+        margin-left: 40px;
+        margin-top: 70px;
+      }
+
+      .pro-info {
+        width: 1200px;
+        background-color: whitesmoke;
+        margin-top: 50px;
+        margin-left: 450px;
+        padding: 20px 20px;
+        border-radius: 15px;
+      }
+
+      .accordion {
+        width: 900px;
+        margin-left: 450px;
+        margin-top: 50px;
+      }
+
+      .best-deal {
+        display: flex;
+        align-content: center;
+        justify-content: space-around;
+        margin-left: 130px;
+        gap: 25px;
+      }
+
+      #btn {
+        margin-left: 400px;
+      }
+
+      .best-deal button {
+        margin-top: 60px;
+        border-radius: 5px;
+        gap: 30px;
+        width: 120px;
+        height: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      .best-deal button:hover {
+        background-color: orangered;
+        color: white;
+        border-color: orangered;
+      }
+
+      .deal-container {
+        width: 260px;
+        height: 340px;
+        border: 1px solid rgb(186, 184, 184);
+        align-content: center;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px 2px rgb(186, 184, 184);
+        margin-top: 30px;
+      }
+
+      .deal {
+        margin-top: 45px;
+      }
+
+      .deal-section {
+        display: flex;
+        gap: 250px;
+        margin-top: 50px;
+        justify-content: center;
+        padding-bottom: 80px;
+      }
+
+      .bestdeal-container {
+        background-color: whitesmoke;
+        margin-top: 60px;
+        margin-bottom: 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="Header">
+    <!--top Header-->
+    <div class="topbar d-none d-md-block">
+      <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-3 align-items-center mt-2">
+          <i class="fa-solid fa-envelope" style="color:orangered"></i>
+          <small>info@company.com</small>
+          <i class="fa-solid fa-map" style="color:orangered;margin-left:12px"></i>
+          <small>Sunny Isles Beach,FL 33160</small>
+        </div>
+        <div>
+          <i class="fa-brands fa-facebook social-icon" aria-hidden="true"></i>
+          <i class="fa-brands fa-twitter social-icon" aria-hidden="true"></i>
+          <i class="fa-brands fa-linkedin social-icon" aria-hidden="true"></i>
+          <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+    <hr class="d-none d-md-block">
+    <!-- header Nav Bar   -->
+    <nav class="navbar navbar-expand-lg bg-white">
+      <div class="container-fluid">
+        <a class="navbar-brand brand" href="#">
+          <h3><b>VILLA</b></h3>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="./index.html"><b>Home</b></a></li>
+            <li class="nav-item"><a class="nav-link" href="./properties.html"><b>Properties</b></a></li>
+            <li class="nav-item"><a class="nav-link" href="./propertydetails.html"><b>Property Details</b></a></li>
+            <li class="nav-item"><a class="nav-link" href="./contactus.html"><b>Contact us</b></a></li>
+            <div class="headsb"><button class="schedule"><i class="fa-solid fa-calendar" style="color: white;"
+                  id="calender"></i>schedule a visit</button></div>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </section>
+  <section>
+    <div
+      style="background-image: url(./Assets/page-heading-bg.jpg);background-size: cover;width: 100%; height: 300px;text-align: center; align-content: center;">
+      <p class="home-text" style="width: 150px;height: 30px;background-color: white;">home/single property</p>
+      <p class="display-4 fw-bolder text-light text-opacity-90">PROPERTY DETAILS</p>
+
+    </div>
+  </section>
+
+  <section class="properties">
+    <div>
+      <img src="./Assets/single-property.jpg" alt="" id="pro-img">
+    </div>
+    <div class="feature equal-glow" id="featbox">
+      <div class="d-flex gap-5">
+        <img src="./Assets/info-icon-01.png" alt="" id="feature-icon1">
+        <div style="text-align: left;" id="feature-icon1"><b>250 m2</b>
+          <P>Total space</P>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex gap-5">
+        <img src="./Assets/info-icon-02.png" alt="" id="feature-icon">
+        <div style="text-align: left;" id="feature-icon"><b>Contract</b><br>Contract ready
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex gap-5">
+        <img src="./Assets/info-icon-03.png" alt="" id="feature-icon">
+        <div style="text-align: left;" id="feature-icon"><b>Payment</b><br>payment Process</div>
+      </div>
+      <hr>
+      <div class="d-flex gap-5">
+        <img src="./Assets/info-icon-04.png" alt="" id="feature-icon">
+        <div style="text-align: left;" id="feature-icon"><b>Safety</b><br>24/7 under Control</div>
+      </div>
+    </div>
+  </section>
+  <!--Property Information-->
+  <section>
+    <div class="pro-info">
+      <h5
+        style="width: 120px;height: 30px;background-color: rgb(228, 127, 90);border-radius: 10px; text-align: center;align-content: center;">
+        Apartment</h5><br>
+      <h2><b>18 New Street Miami,OR 97219</b></h2>
+      <hr class="text-light-emphasis">
+      <p>Get <strong> the best villa agency</strong> HTML CSS Bootstrap Template for your company website.
+        XYZ provides you the best service in the world. Please tell your friends about
+        it. Thank you Cloud bread kogi bitters pitchfork shoreditch tumbir yr succulents
+        single-origin coffee schlitz enamel pin you probably haven't heard of them ugh hella</p> <br>
+
+      <p>When you look for best websites, you can simply type XYZ in any search engine website.
+        In addition, you can type XYZ Digital Marketing, XYZ Corporate Layouts, etc.
+        Master cleanse +1 intelligentsia swag post-ironic, slow-carb chambray knausgaard
+        PBR&B DSA poutine neutra cardigan hoodie pop-up.</p>
+    </div>
+    <div class="accordion" id="accordionExample">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+            aria-expanded="true" aria-controls="collapseOne">
+            <p>Get use full links</p>
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            Lorem ipsum dolor sit amet.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+            How does this work ?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            Lorem ipsum dolor sit amet.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+            Why is Villa Agency the best
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+          data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            Lorem ipsum dolor sit amet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Deal Section -->
+  <section class="bestdeal-container container-fluid">
+    <section class="best-deal">
+      <div class="deal" id="deal">
+        <b style="color: orangered;">| BEST DEAL</b>
+        <h1><b>Find Your Best Deal</b></h1>
+        <h1><b>Right Now!</b></h1>
+      </div>
+      <div class="deal" id="btn"><button>Appartment</button></div>
+      <div class="deal" id="btn1"><button>Villa House</button></div>
+      <div class="deal" id="btn1"><button>Penthouse</button></div>
+    </section>
+    <section class="deal-section">
+      <div class="deal-container">
+        <span>
+          <p style="text-align: start; margin-left: 25px;">Total Flat Space<b style="margin-left: 30px;">185m2</b></p>
+        </span>
+        <hr width="210px" style="margin-left: 20px;">
+        <span>
+          <p style="text-align: start; margin-left: 25px;">Floor number<b style="margin-left: 60px;">26th</b></p>
+        </span>
+        <hr width="210px" style="margin-left: 20px;">
+        <span>
+          <p style="text-align: start; margin-left: 25px;">Number if rooms<b style="margin-left: 60px;">4</b></p>
+        </span>
+        <hr width="210px" style="margin-left: 20px;">
+        <span>
+          <p style="text-align: start; margin-left: 25px;">Parking Avaiable<b style="margin-left: 50px;">yes</b></p>
+        </span>
+        <hr width="210px" style="margin-left: 20px;">
+        <span>
+          <p style="text-align: start; margin-left: 25px;">Payment Process<b style="margin-left: 40px;">Bank</b></p>
+        </span>
+
+      </div>
+      <div id="deal-image">
+        <img src="./Assets/deal-01.jpg" alt="" id="image-deal">
+      </div>
+      <div class="deal-about" id="deal-info">
+        <p>
+        <h5><b>Extra Info About Proterty</b></h5>
+        </p>
+        <br>
+
+        Lorem ipsum dolor sit, amet consectetur adipisicing <br>
+        elit. Nulla, inventore. In unde labore a. <br>
+        vel blanditiis illum eius. Maiores a est <br>
+        voluptatem natus commodi, quo soluta dolor autem.
+        <br><br>
+        Lorem ipsum dolor sit amet consectetur adipisicing <br>
+        elit. Perspiciatis voluptates ipsam repellat quos <br>
+        rem sit fuga nulla optio animi facere doloremque. <br>
+
+        <br>
+        <br>
+        <div class="heads"><button class="schedule"><i class="fa-solid fa-calendar" style="color: white;"
+              id="calender"></i>schedule a visit</button></div>
+      </div>
+    </section>
+  </section>
+  <!-- Footer Section  -->
+  <section class="footer container-fluid">
+    <div
+      style="width: 100%;height: 100px;background-color: black;color: white;text-align: center;align-content: center;">
+      <p>Copyright &copy; 2048 Villa Agency Co.,Ltd.All rights reserved.Designed by Mansoor Khan</p>
+    </div>
+  </section>
+
+
+  <script src="./bootstrap.js"></script>
+</body>
+
+</html>
